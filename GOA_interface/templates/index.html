@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GOA Timetable</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 20px;
+            color: #2c3e50;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            margin-top: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        th {
+            background: #34495e;
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            background: #ecf0f1;
+            padding: 10px;
+            height: 80px;
+            vertical-align: top;
+            border: 1px solid #dcdde1;
+        }
+
+        tr:nth-child(even) td {
+            background: #f8f9fa;
+        }
+
+        .cell {
+            font-size: 13px;
+            margin: 3px;
+            padding: 4px;
+            background: #3498db;
+            color: white;
+            border-radius: 5px;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border: none;
+            background: #2ecc71;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #27ae60;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<h1>📅 GOA Timetable Optimizer</h1>
+
+<div class="container">
+
+    <table>
+        <tr>
+            <th>Day / Period</th>
+            <th>P1</th>
+            <th>P2</th>
+            <th>P3</th>
+            <th>P4</th>
+            <th>P5</th>
+            <th>P6</th>
+        </tr>
+
+        {% for d in range(grid|length) %}
+        <tr>
+            <th>Day {{ d }}</th>
+            {% for p in range(grid[d]|length) %}
+            <td>
+                {% if grid[d][p] %}
+                    {% for item in grid[d][p].split() %}
+                        <div class="cell">{{ item }}</div>
+                    {% endfor %}
+                {% endif %}
+            </td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+
+    <form method="get">
+        <button class="btn">🔄 Generate New Timetable</button>
+    </form>
+
+</div>
+
+</body>
+</html>
+
+
+
+
+
+
+
